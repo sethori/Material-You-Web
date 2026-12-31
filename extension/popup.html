@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Material You Web</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+<header><img src="48.png" width="36" alt=""><h1>Material You Web</h1>
+<input aria-label="Enable Material You Web" type="checkbox" role="switch" id="enabled"></header>
+<main>
+<section>
+<div class="line"><strong id="status" role="status">Connecting to KDE…</strong>
+<button id="retry" hidden>Retry</button></div>
+<div id="swatches"></div>
+<div class="modes" aria-label="Color scheme" role="group">
+<button data-mode="auto">Follow KDE</button>
+<button data-mode="dark">Dark</button>
+<button data-mode="light">Light</button>
+</div>
+</section>
+<section>
+<label><span>Theme this site<small id="hostname"></small></span><input type="checkbox" role="switch" id="site"></label>
+<label><span>KDE accents<small>Links, controls and dialogs</small></span><input type="checkbox" role="switch" id="accents"></label>
+</section>
+</main>
+<footer>Powered by Dark Reader · Keep the original extension off to avoid conflicts.</footer>
+<script src="popup.js"></script>
+</body>
+</html>

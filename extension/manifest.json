@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Material You Web",
+  "version": "0.1.0",
+  "description": "Follow KDE's palette on websites with the Dark Reader engine.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArQXvY5sN2SNYDxaSp5iQhTT/HObm3Q7N1r0MKYk2cJPPFpKEkh5VlJ19Xd9iYGVDZX/lDN+5HdyS0nVYUvAOah7JpT9U3UXTxqOQVoT0gkE5Pi7JEZmDmPhkm+00AY9mFtwT1SnYIEiuEqQ9yDZVAWGEApmOvFkzkis+x20Pm9l54XZvCOFNOQ92FdYUN/R9WdqTgg5wPBrxgS1vPByeScFes12BB/lFO4nnrmq/LPcG4ZoZXpbu8gJUzsduBIgE9nDSH/2Hkgi9serqgARHK5g7mQ4BmBafxdoyNJAmMRy+fzFWSSoY7xVGHHT64P9gcG6KcHifqRotuSBKKvMDDQIDAQAB",
+  "permissions": ["storage", "nativeMessaging", "alarms"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "icons": {"16":"16.png","48":"48.png","128":"128.png"},
+  "action": {"default_popup":"popup.html"},
+  "background": {"service_worker":"worker.js"},
+  "content_scripts": [
+    {"matches":["http://*/*","https://*/*"],"js":["vendor/proxy.js"],"world":"MAIN","run_at":"document_start","all_frames":true},
+    {"matches":["http://*/*","https://*/*"],"js":["vendor/darkreader.js","apply.js"],"run_at":"document_start","all_frames":true}
+  ]
+}
