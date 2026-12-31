@@ -1,0 +1,17 @@
+# Changelog
+
+All user-visible changes to Material You Web, grouped by date. Based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), but grouped by date
+because versions are assigned automatically: every push to `main` is released
+as the next `vX.Y.Z`, and each GitHub release lists that version's commits.
+Headings give the date and the first version that included the changes.
+
+## 2026-12-31 (from 1.0.1)
+
+### Added
+- Helium extension that themes web pages with the current KDE colors, using a
+  bundled Dark Reader 4.9.135 engine. Open pages update when KDE colors change.
+- Popup with Follow KDE, Dark and Light modes, a KDE accents switch, a per-site
+  switch and a master switch.
+- `install.py` to register (or `--remove`) the helper that reads KDE colors.
+- Automatic releases with a zip and SHA-256 checksums.
