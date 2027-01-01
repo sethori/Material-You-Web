@@ -17,3 +17,8 @@ Headings give the date and the first version that included the changes.
   It can be rerun after moving the folder.
 - MIT license, and install and update steps in the README.
 - Automatic releases with a zip and SHA-256 checksums.
+
+### Changed
+- Page colors follow KDE more closely. Grays, borders and muted text use KDE
+  surface and text colors, links and main buttons use the accent, and other
+  site colors are softened toward it. Reds, ambers and greens stay recognizable.

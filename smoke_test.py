@@ -1,5 +1,6 @@
 """Run with websocket-client installed. Uses an ephemeral Helium profile and KDE config."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from configparser import ConfigParser
 import json
 import os
 from pathlib import Path
@@ -21,7 +22,8 @@ class Page(BaseHTTPRequestHandler):
         self.send_header('Content-Type','text/html')
         self.end_headers()
         self.wfile.write(b"""<!doctype html><style>body{background:white;color:black}</style>
-            <a href="/about">Link</a><button type="submit">Go</button>""")
+            <a href="/about">Link</a><button type="submit"><span style="color:white">Go</span></button>
+            <p id="panel" style="background:#eee;color:#666">Panel</p>""")
 
 def wait(check):
     for _ in range(100):
@@ -88,13 +90,27 @@ with tempfile.TemporaryDirectory() as directory, ThreadingHTTPServer(('127.0.0.1
         expect('dimmed')
         (config/'kdeglobals').write_text(dark)
         expect('dark')
+        def rgb(section, key):
+            conf = ConfigParser(interpolation=None, strict=False)
+            conf.read_string(dark)
+            return 'rgb(%d, %d, %d)' % tuple(bytes.fromhex(conf[section][key].strip()[1:]))
+        def style(selector, prop):
+            return evaluate(url, f'getComputedStyle(document.querySelector("{selector}")).{prop}')
+        for selector, prop, section, key in [
+                ('body', 'backgroundColor', 'Colors:View', 'BackgroundNormal'),
+                ('#panel', 'backgroundColor', 'Colors:Window', 'BackgroundNormal'),
+                ('#panel', 'color', 'Colors:Window', 'ForegroundNormal'),
+                ('button', 'backgroundColor', 'Colors:Selection', 'BackgroundNormal'),
+                ('button span', 'color', 'Colors:Selection', 'ForegroundNormal')]:
+            want = rgb(section, key)
+            wait(lambda: style(selector, prop) == want)
         original = evaluate(url,'getComputedStyle(document.body).backgroundColor')
         import re
         changed = re.sub(r'(\[Colors:View\][^\[]*?\nBackgroundNormal=)[^\n]+',
                          r'\g<1>#121923', dark)
         (config/'kdeglobals').write_text(changed)
         wait(lambda: evaluate(url,'getComputedStyle(document.body).backgroundColor') == 'rgb(18, 25, 35)')
-        print('PASS: site switch, forced mode, KDE mode and live background', original, '-> #121923')
+        print('PASS: KDE color roles, site switch, forced mode, KDE mode and live background', original, '-> #121923')
     finally:
         proc.terminate()
         proc.wait(timeout=10)

@@ -2474,7 +2474,8 @@
         "darkSchemeBackgroundColor",
         "darkSchemeTextColor",
         "lightSchemeBackgroundColor",
-        "lightSchemeTextColor"
+        "lightSchemeTextColor",
+        "paletteKey"
     ];
     function getCacheId(rgb, theme, poleA, poleB) {
         let resultId = "";
@@ -2600,6 +2601,7 @@
         return {h: hx, s, l: lx, a};
     }
     function _modifyBackgroundColor(rgb, theme) {
+        if (theme.mapColor) return theme.mapColor("background", rgb);
         if (theme.mode === 0) {
             return modifyLightSchemeColor(rgb, theme);
         }
@@ -2659,6 +2661,7 @@
         return {h: hx, s, l: lx, a};
     }
     function _modifyForegroundColor(rgb, theme) {
+        if (theme.mapColor) return theme.mapColor("text", rgb);
         if (theme.mode === 0) {
             return modifyLightSchemeColor(rgb, theme);
         }
@@ -2698,6 +2701,7 @@
         return {h: hx, s: sx, l: lx, a};
     }
     function _modifyBorderColor(rgb, theme) {
+        if (theme.mapColor) return theme.mapColor("border", rgb);
         if (theme.mode === 0) {
             return modifyLightSchemeColor(rgb, theme);
         }
@@ -6179,6 +6183,7 @@
             const prop = themeProps[i];
             themeKey += `${prop}="${theme[prop]}" `;
         }
+        themeKey += theme.paletteKey;
         prevTheme$1 = theme;
         return themeKey;
     }

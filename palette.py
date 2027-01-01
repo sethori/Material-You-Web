@@ -25,10 +25,14 @@ def palette(path):
     conf = ConfigParser(interpolation=None, strict=False)
     conf.read(path)
     view = conf['Colors:View']
+    window = conf['Colors:Window']
     selection = conf['Colors:Selection']
     return dict(bg=color(view['BackgroundNormal']), text=color(view['ForegroundNormal']),
-                surface=color(conf['Colors:Window']['BackgroundNormal']),
-                raised=color(view['BackgroundAlternate']), link=color(view['ForegroundLink']),
+                surface=color(window['BackgroundNormal']),
+                high=color(conf['Colors:Button']['BackgroundNormal']),
+                highest=color(window['BackgroundAlternate']),
+                muted=color(window['ForegroundNormal']), outline=color(view['ForegroundInactive']),
+                link=color(view['ForegroundLink']),
                 visited=color(view['ForegroundVisited']), accent=color(selection['BackgroundNormal']),
                 onAccent=color(selection['ForegroundNormal']))
 

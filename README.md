@@ -20,7 +20,7 @@ Unzip the new release over the same folder, reload the extension on the extensio
 
 ## Use
 
-**Follow KDE** uses the current KDE palette. **Light** and **Dark** lock the mode, using the generated Material You scheme for the other mode. Turn off **KDE accents** for sites with custom controls or use **Theme this site** to exclude the current hostname. The top switch pauses all theming.
+**Follow KDE** uses the current KDE palette. **Light** and **Dark** lock the mode, using the generated Material You scheme for the other mode. Grays, borders and text use your KDE surface colors, links and main buttons use your accent, and other site colors are softened toward it. Reds, ambers and greens stay recognizable. Turn off **KDE accents** for sites with custom controls or use **Theme this site** to exclude the current hostname. The top switch pauses all theming.
 
 ## How it works
 

@@ -29,6 +29,19 @@ end = js.index('        staticStyleInjector.inject(', start)
 js = js[:start] + '''        document.dispatchEvent(new CustomEvent("__darkreader__cleanUp"));
         document.dispatchEvent(new CustomEvent("material-you-web-proxy"));
 ''' + js[end:]
+# Let extension/colors.js choose page colors when apply.js passes theme.mapColor.
+def patch(old, new):
+    global js
+    if js.count(old) != 1:
+        raise ValueError('Upstream changed near: ' + old)
+    js = js.replace(old, new)
+for kind, name in [('background','Background'), ('text','Foreground'), ('border','Border')]:
+    head = f'    function _modify{name}Color(rgb, theme) {{\n'
+    patch(head, head + f'        if (theme.mapColor) return theme.mapColor("{kind}", rgb);\n')
+patch('        "lightSchemeTextColor"\n    ];\n    function getCacheId(',
+      '        "lightSchemeTextColor",\n        "paletteKey"\n    ];\n    function getCacheId(')
+patch('themeKey += `${prop}="${theme[prop]}" `;\n        }\n',
+      'themeKey += `${prop}="${theme[prop]}" `;\n        }\n        themeKey += theme.paletteKey;\n')
 (dest/'proxy.js').write_text('''// Dark Reader v4.9.135, MIT. See LICENSE.
 (() => {
 ''' + proxy + '''
