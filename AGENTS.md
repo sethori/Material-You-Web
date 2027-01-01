@@ -43,7 +43,8 @@ To run it, load `extension/` unpacked in `chrome://extensions`. After edits, rel
 
 ## Versioning and releases
 
-- **Every push to `main` is a release.** `.github/workflows/build.yml` tests and packages every branch push and PR. Only pushes to `main` stamp the version and publish tag `vX.Y.Z` with the zip, `SHA256SUMS`, and commit subjects as notes.
+- **Every push to `main` is a release, unless only documents changed since the latest release tag.** `.github/workflows/build.yml` tests and packages every branch push and PR. Only releasing pushes to `main` stamp the version and publish tag `vX.Y.Z` with the zip, `SHA256SUMS`, and commit subjects as notes.
+- `scripts/release_check.py` decides. Documents are Markdown, `LICENSE` and README-only images that aren't in the download. `README.md`, `LICENSE` and `preview.png` ship in the zip, so changing them does release. When unsure, it releases.
 - Each version part counts 0–9 and rolls over: `1.0.9 → 1.1.0`, `1.9.9 → 2.0.0`. The first release is `1.0.1`. `scripts/version.py next` computes it from the git tags.
 - Never edit the manifest version or create version tags by hand. Source stays at the placeholder `0.0.1`, because Chromium rejects `0.0.0`. CI runs `scripts/version.py stamp`; if you run it locally, don't commit the result.
 

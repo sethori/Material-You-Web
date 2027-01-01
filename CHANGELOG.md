@@ -2,9 +2,16 @@
 
 All user-visible changes to Material You Web, grouped by date. Based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), but grouped by date
-because versions are assigned automatically: every push to `main` is released
-as the next `vX.Y.Z`, and each GitHub release lists that version's commits.
+because versions are assigned automatically: a push to `main` is released
+as the next `vX.Y.Z` unless only documents outside the download changed, and
+each GitHub release lists that version's commits.
 Headings give the date and the first version that included the changes.
+
+## 2027-01-01 (from 1.0.3)
+
+### Changed
+- Updates that only change project documents outside the download no longer
+  publish a new release.
 
 ## 2026-12-31 (from 1.0.1)
 

@@ -1,5 +1,9 @@
 name: build
 
+# Every push and pull request is tested and packaged. A push to main also
+# publishes a release, unless only documents changed since the last release
+# tag (see scripts/release_check.py).
+
 on:
   push:
     branches: ['**']
@@ -16,6 +20,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
+      release: ${{ steps.check.outputs.release }}
       version: ${{ steps.ver.outputs.version }}
       prev: ${{ steps.ver.outputs.prev }}
     steps:
@@ -35,9 +40,16 @@ jobs:
           python -m py_compile install.py palette.py vendor.py smoke_test.py
           for f in extension/*.js extension/vendor/*.js; do node --check "$f"; done
 
+      # If the check itself breaks, its output stays empty and the release goes ahead.
+      - name: Check whether a release is needed
+        id: check
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: python scripts/release_check.py
+
       - name: Pick and stamp version
         id: ver
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.check.outputs.release != 'false'
         run: |
           VERSION="$(python scripts/version.py next)"
           PREV="$(python scripts/version.py current-tag)"
@@ -56,7 +68,7 @@ jobs:
 
   release:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.release != 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: write
