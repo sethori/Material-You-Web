@@ -6,7 +6,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "Material-You-Web"
-FILES = ["README.md", "preview.png", "install.py", "palette.py", "vendor.py", "smoke_test.py"]
+FILES = ["README.md", "LICENSE", "preview.png", "install.py", "palette.py", "vendor.py", "smoke_test.py"]
 
 
 def main():

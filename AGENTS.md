@@ -31,7 +31,7 @@ To run it, load `extension/` unpacked in `chrome://extensions`. After edits, rel
 - **Don't hand-edit `extension/vendor/`.** Change the patch in `vendor.py` and rerun it, or the next rebuild wipes the edit. Keep the checksum check. Its patches match exact upstream text, so recheck each one when upgrading Dark Reader.
 - **The extension runs on every HTTP/HTTPS page.** Treat changes to content scripts, permissions or network requests as high risk. The README promises no analytics, and that the helper receives no URLs or page contents. Keep page-resource fetches without credentials or referrer.
 - **The helper is one-way.** `palette.py` must send only validated hex colors and the mode, and must exit on any input. Stdout carries the binary message protocol, so never `print` there.
-- **`install.py` writes to the real Helium profile by default.** For testing, use `--profile-root` with a temporary folder. It must never overwrite a registration that differs from its own.
+- **`install.py` writes to the real Helium profile by default.** For testing, use `--profile-root` with a temporary folder. It may replace its own registration from another folder, but must never overwrite or remove one belonging to something else.
 - KDE can be midway through writing its color files, so a failed read must be retried, not treated as fatal.
 - CI can't run the smoke test (no Helium or KDE). Run it locally for extension or helper changes. **Say clearly what was and wasn't tested for real.**
 
@@ -43,13 +43,10 @@ To run it, load `extension/` unpacked in `chrome://extensions`. After edits, rel
 
 ## Milestones
 
-- **2026-12-31:** first working version, with agent docs and automatic releases set up. Not yet released.
+- **2026-12-31:** first working version, with automatic releases. First public release is v1.0.1.
 
 ## Known open issues
 
-- `install.py` stops with "Existing registration differs" if the project folder moved, including a new release unpacked elsewhere. `--remove` is blocked too.
-- The project's own code has no license yet (only the bundled Dark Reader does).
-- The README still mentions the owner's machine and doesn't explain installing from a release.
 - CI has no test for theming or the KDE color reader.
 
 ## How to work here (owner preferences)

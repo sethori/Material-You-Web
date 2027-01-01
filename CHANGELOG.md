@@ -14,4 +14,6 @@ Headings give the date and the first version that included the changes.
 - Popup with Follow KDE, Dark and Light modes, a KDE accents switch, a per-site
   switch and a master switch.
 - `install.py` to register (or `--remove`) the helper that reads KDE colors.
+  It can be rerun after moving the folder.
+- MIT license, and install and update steps in the README.
 - Automatic releases with a zip and SHA-256 checksums.

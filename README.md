@@ -4,12 +4,21 @@ A local Manifest V3 extension for Helium on Linux. It applies KDE colors to web 
 
 ![Extension popup](preview.png)
 
-## Activate
+## Install
 
-1. Run `python3 install.py` from this folder once. This registers the Python helper in Helium's NativeMessagingHosts directory. It has already been run on Seth's machine.
-2. Open `chrome://extensions` in Helium. Switch off Dark Reader and enable Developer mode.
-3. Choose **Load unpacked** and select the **extension** folder beside this README. Keep this project in place.
-4. Refresh open web pages. Pin Material You Web from the extensions menu for easy access. The popup should say **KDE connected**.
+You need the Helium browser, KDE Plasma and Python 3 at `/usr/bin/python3`. Material You color schemes (`MaterialYouDark.colors` and `MaterialYouLight.colors` in `~/.local/share/color-schemes`) are optional. Without them, only your current KDE mode is available.
+
+1. Download `Material-You-Web.zip` from the [latest release](https://github.com/sethori/Material-You-Web/releases/latest) and unzip it somewhere permanent. Helium runs the extension from this folder, so keep it in place.
+2. In that folder, run `python3 install.py`. This registers the Python helper that reads your KDE colors in Helium's NativeMessagingHosts directory.
+3. Open `chrome://extensions` in Helium. Switch off Dark Reader if you have it, and enable Developer mode.
+4. Choose **Load unpacked** and select the **extension** folder beside this README.
+5. Refresh open web pages. Pin Material You Web from the extensions menu for easy access. The popup should say **KDE connected**.
+
+## Update
+
+Unzip the new release over the same folder, reload the extension on the extensions page, and refresh web pages. If you move the folder, run `python3 install.py` again from its new location and load the extension from there.
+
+## Use
 
 **Follow KDE** uses the current KDE palette. **Light** and **Dark** lock the mode, using the generated Material You scheme for the other mode. Turn off **KDE accents** for sites with custom controls or use **Theme this site** to exclude the current hostname. The top switch pauses all theming.
 
@@ -26,3 +35,7 @@ If the popup says offline, run `python3 install.py` and click **Retry**. After e
 The vendored Dark Reader library is version 4.9.135 under the [MIT license](extension/vendor/LICENSE). Running `python3 vendor.py` downloads the pinned npm archive, verifies its checksum and rebuilds the JS files. The patch isolates its messaging shim and moves its stylesheet proxy into a static main-world content script.
 
 Run `python3 smoke_test.py` with websocket-client installed in a virtual environment to verify popup switches and live theme changes in a temporary Helium profile. The test expects your local KDE Material You files and a dark starting scheme in the generated dark file. Set HELIUM to override the executable path.
+
+## License
+
+[MIT](LICENSE). The bundled Dark Reader library has its own [MIT license](extension/vendor/LICENSE).
