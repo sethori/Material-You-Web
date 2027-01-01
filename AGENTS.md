@@ -35,9 +35,15 @@ To run it, load `extension/` unpacked in `chrome://extensions`. After edits, rel
 - KDE can be midway through writing its color files, so a failed read must be retried, not treated as fatal.
 - CI can't run the smoke test (no Helium or KDE). Run it locally for extension or helper changes. **Say clearly what was and wasn't tested for real.**
 
+## Git and Orca workflow
+
+- Keep two permanent Orca workspaces. Reserve `main` for stable builds and releases. All agents reuse `dev` for development, fixes, experiments and tests. Check the current branch before editing. Never create per-task branches, workspaces or PRs.
+- Coordinate overlapping edits and pushes. Review the diff and commit only your changes on `dev`. When a remote exists, push `dev` to its upstream (`origin/dev` here) without waiting for approval. Use clear, user-readable commit subjects because they become release notes.
+- Only when Seth is ready to release, open a PR from `dev` to `main`. Merge only on his explicit instruction. Prefer a merge commit to preserve ancestry. Keep both branches and workspaces. Afterwards, fetch, fast-forward `dev` to `origin/main` and push `dev`. If histories diverge, coordinate before syncing.
+
 ## Versioning and releases
 
-- **Every push to `main` is a release.** `.github/workflows/build.yml` tests and packages every push and PR. On `main` it also publishes tag `vX.Y.Z` with the zip, `SHA256SUMS`, and commit subjects as notes.
+- **Every push to `main` is a release.** `.github/workflows/build.yml` tests and packages every branch push and PR. Only pushes to `main` stamp the version and publish tag `vX.Y.Z` with the zip, `SHA256SUMS`, and commit subjects as notes.
 - Each version part counts 0–9 and rolls over: `1.0.9 → 1.1.0`, `1.9.9 → 2.0.0`. The first release is `1.0.1`. `scripts/version.py next` computes it from the git tags.
 - Never edit the manifest version or create version tags by hand. Source stays at the placeholder `0.0.1`, because Chromium rejects `0.0.0`. CI runs `scripts/version.py stamp`; if you run it locally, don't commit the result.
 
@@ -53,7 +59,6 @@ To run it, load `extension/` unpacked in `chrome://extensions`. After edits, rel
 
 - **Communication:** concise, plain answers. Lead with the outcome. Explain trade-offs only when they matter. No filler. Say what was verified and what wasn't.
 - **Questions:** when something is unclear or a decision is the owner's, ask instead of guessing. Give concrete options and a recommendation.
-- **Git:** commit freely on feature branches with clear messages, and branch first if you're on `main`. **Ask before** pushing, opening PRs, touching `main`, creating or deleting releases or tags, or force-pushing. Write commit subjects a user could read, because they become release notes.
 - **No AI attribution:** never add yourself or any AI as an author or contributor. No `Co-Authored-By` trailers, "Generated with …" lines, or AI names in commits, PR descriptions, release notes, changelogs or file headers.
-- **Destructive or outward-facing actions:** confirm first. That includes deleting files or branches, rewriting history, publishing, changing CI secrets and contacting external services. Approval for one action doesn't carry over to the next.
+- **Destructive or outward-facing actions:** the Git workflow above authorizes routine fetches and `dev` pushes. Confirm other actions first, including changes to `main`, force-pushes, deleting files or branches, rewriting history, creating or deleting releases or tags, publishing, changing CI secrets and contacting external services. Approval for one action doesn't carry over to the next.
 - **Upkeep (required on every change):** add a line to `CHANGELOG.md` for any user-visible change or fix. Update Milestones and Known open issues when they change. Keep this file short.
