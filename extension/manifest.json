@@ -11,6 +11,6 @@
   "background": {"service_worker":"worker.js"},
   "content_scripts": [
     {"matches":["http://*/*","https://*/*"],"js":["vendor/proxy.js"],"world":"MAIN","run_at":"document_start","all_frames":true},
-    {"matches":["http://*/*","https://*/*"],"js":["vendor/darkreader.js","apply.js"],"run_at":"document_start","all_frames":true}
+    {"matches":["http://*/*","https://*/*"],"js":["colors.js","vendor/darkreader.js","apply.js"],"run_at":"document_start","all_frames":true}
   ]
 }

@@ -23,7 +23,7 @@ async function update() {
     for (const [key, color] of Object.entries(p)) {
         document.documentElement.style.setProperty('--' + key, color);
     }
-    byId('swatches').replaceChildren(...['bg','onAccent','accent','link','visited','text'].map(key => {
+    byId('swatches').replaceChildren(...['bg','surface','highest','onAccent','accent','muted','text'].filter(key => p[key]).map(key => {
         const swatch = document.createElement('span');
         swatch.title = key + ' ' + p[key];
         swatch.style.background = p[key];
